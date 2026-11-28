@@ -1,0 +1,5 @@
+{
+  "execTime": 110.63504219055176,
+  "config": null,
+  "plan": "Limit  (cost=35250.01..44942.38 rows=1 width=24)\n  ->  GroupAggregate  (cost=35250.01..83711.87 rows=5 width=24)\n        Group Key: orders.o_orderpriority\n        ->  Nested Loop Semi Join  (cost=35250.01..83636.26 rows=15112 width=16)\n              ->  Gather Merge  (cost=35249.57..39139.00 rows=59104 width=20)\n                    Workers Planned: 3\n                    ->  Sort  (cost=34749.53..34797.20 rows=19066 width=20)\n                          Sort Key: orders.o_orderpriority\n                          ->  Parallel Seq Scan on orders  (cost=0.00..33394.06 rows=19066 width=20)\n                                Filter: ((o_orderdate >= '1995-05-01'::date) AND (o_orderdate < '1995-08-01 00:00:00'::timestamp without time zone))\n              ->  Index Scan using concurrently_19 on lineitem  (cost=0.43..1.80 rows=5 width=4)\n                    Index Cond: (l_orderkey = orders.o_orderkey)\n                    Filter: (l_commitdate < l_receiptdate)"
+}

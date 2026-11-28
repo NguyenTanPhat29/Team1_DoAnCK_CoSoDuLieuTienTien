@@ -1,0 +1,9 @@
+# Giao diện λ-Tune không có xác thực và có thể tiêu token LLM / tải DB.
+# Chỉ cho phép truy cập từ chính máy này.
+[server]
+address = "localhost"
+# Không hỏi email ở lần chạy đầu tiên (lệnh chạy sẽ không bị dừng chờ nhập).
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
